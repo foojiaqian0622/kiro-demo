@@ -1,0 +1,832 @@
+/* ── Reset & base ──────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* ── Design tokens ─────────────────────────────────── */
+:root {
+  --color-nav-bg:  #2c1a0e;
+  --color-accent:  #c8864a;
+  --color-bg:      #faf7f2;
+  --color-text:    #2c1a0e;
+  --nav-height:    64px;
+  --radius:        8px;
+  --table-cols:    3;          /* items per row on the table */
+  --table-max:     6;          /* hard cap; enforced in JS */
+}
+
+/* ── Body defaults ─────────────────────────────────── */
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ═══════════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  z-index: 100;
+  background: var(--color-nav-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+}
+
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover        { color: var(--color-accent); }
+.nav-links a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Hamburger — hidden on desktop */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+}
+
+.hamburger:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ═══════════════════════════════════════════════════
+   HERO  — true full-height with richer gradient
+═══════════════════════════════════════════════════ */
+#hero {
+  /* dvh for mobile browsers that hide the address bar */
+  height: 100dvh;
+  min-height: 100vh;          /* fallback for browsers without dvh */
+  padding-top: var(--nav-height);
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  /* 4-stop gradient: very dark espresso → warm brown → amber → golden cream */
+  background: linear-gradient(
+    160deg,
+    #1a0a04 0%,
+    #2c1a0e 25%,
+    #7b4a2d 60%,
+    #c8864a 85%,
+    #e8b87a 100%
+  );
+  color: #fff;
+  /* subtle noise-like texture via repeating gradient */
+  background-size: cover;
+  position: relative;
+  overflow: hidden;
+}
+
+/* decorative radial glow behind the headline */
+#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(200,134,74,0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;        /* above the ::before glow */
+  max-width: 700px;
+}
+
+.hero-content h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.hero-sub {
+  font-size: 1.15rem;
+  opacity: 0.85;
+  margin-bottom: 2rem;
+}
+
+/* ── Order button ── */
+.btn-order {
+  display: inline-block;
+  padding: 0.85rem 2.2rem;
+  background: var(--color-accent);
+  color: #fff;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-order:hover        { background: #a86a30; transform: translateY(-2px); }
+.btn-order:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* ═══════════════════════════════════════════════════
+   MENU
+═══════════════════════════════════════════════════ */
+#menu {
+  padding: 5rem 2rem;
+  background: var(--color-bg);
+}
+
+#menu h2 {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 2.5rem;
+  color: var(--color-text);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.menu-card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  padding: 2rem;
+  transition: transform 0.2s;
+  text-align: center;
+}
+
+.menu-card:hover { transform: translateY(-4px); }
+
+.card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.card-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  color: var(--color-text);
+}
+
+.card-desc {
+  font-size: 0.95rem;
+  color: #666;
+  margin: 0 0 1rem;
+}
+
+.card-price {
+  display: inline-block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+/* ── Ingredient toggle ── */
+.card-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.5rem;
+  background: none;
+  border: none;
+  border-top: 1px solid #e8ddd4;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--color-accent);
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.card-toggle:hover { color: #a86a30; }
+
+.card-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.chevron {
+  display: inline-block;
+  transition: transform 0.2s;
+  line-height: 1;
+}
+
+.card-toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+
+.ingredients-panel {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e8ddd4;
+  text-align: left;
+}
+
+.ingredients-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.8;
+}
+
+/* ── Purchase button ── */
+.btn-purchase {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.65rem;
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-purchase:hover        { background: #a86a30; }
+.btn-purchase:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+
+/* disabled state when table is full */
+.btn-purchase:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.purchase-error {
+  color: #c0392b;
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+  text-align: center;
+  min-height: 1.2em;
+}
+
+/* ═══════════════════════════════════════════════════
+   TABLE SCENE  —  café tabletop with coaster tiles
+═══════════════════════════════════════════════════ */
+#table-scene {
+  padding: 4rem 2rem 3.5rem;
+  /* warm linen background behind the table */
+  background: linear-gradient(180deg, #ede0cc 0%, #f5ece0 100%);
+  text-align: center;
+}
+
+#table-scene h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.4rem;
+  color: var(--color-text);
+}
+
+.table-caption {
+  font-size: 0.9rem;
+  color: #7a5c3e;
+  margin: 0 0 2rem;
+  opacity: 0.8;
+}
+
+/* The tabletop — wide rectangle with wood-grain feel */
+.table-surface {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto 2rem;
+  /* layered wood-grain gradients */
+  background:
+    repeating-linear-gradient(
+      92deg,
+      transparent 0px,
+      transparent 18px,
+      rgba(0,0,0,0.018) 18px,
+      rgba(0,0,0,0.018) 19px
+    ),
+    repeating-linear-gradient(
+      88deg,
+      transparent 0px,
+      transparent 40px,
+      rgba(255,255,255,0.06) 40px,
+      rgba(255,255,255,0.06) 42px
+    ),
+    linear-gradient(175deg, #c49a6c 0%, #a0714a 40%, #8b5e38 70%, #a07040 100%);
+  border-radius: 18px;
+  padding: 2rem 2rem 1.75rem;
+  box-shadow:
+    0 12px 40px rgba(0,0,0,0.35),
+    0  2px  8px rgba(0,0,0,0.20),
+    inset 0 1px 0 rgba(255,255,255,0.18);
+  /* subtle 3-D tilt */
+  transform: perspective(900px) rotateX(4deg);
+  transform-origin: top center;
+}
+
+/* edge lip along the bottom */
+.table-surface::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -10px;
+  height: 10px;
+  background: #6b4226;
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+}
+
+/* tray that holds the coasters — wraps into rows */
+#table-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+/* Individual item coaster */
+.table-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  /* counter the parent tilt so the tile looks flat on the table */
+  transform: perspective(900px) rotateX(-4deg);
+}
+
+@keyframes popIn {
+  from { transform: perspective(900px) rotateX(-4deg) scale(0.4); opacity: 0; }
+  to   { transform: perspective(900px) rotateX(-4deg) scale(1);   opacity: 1; }
+}
+
+/* the coaster disc */
+.table-item-disc {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  line-height: 1;
+  /* off-white ceramic coaster */
+  background: radial-gradient(circle at 35% 30%, #fff9f4, #f0e6d6);
+  box-shadow:
+    0 4px 12px rgba(0,0,0,0.3),
+    0 1px  3px rgba(0,0,0,0.2),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+  border: 2px solid rgba(180,130,80,0.25);
+  /* slight tilt per tile for a laid-on feel */
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* assign alternating tilts to every nth tile */
+.table-item:nth-child(odd)  { --tilt: -3deg; }
+.table-item:nth-child(even) { --tilt:  3deg; }
+.table-item:nth-child(3n)   { --tilt: -1deg; }
+
+/* eat hint on hover */
+.table-item:not(.eating):not(.eaten):hover .table-item-disc::after {
+  content: 'eat!';
+  position: absolute;
+  bottom: -1.3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* disc needs relative positioning for the ::after label */
+.table-item-disc {
+  position: relative;
+}
+
+.table-item:hover .table-item-disc {
+  transform: rotate(0deg) scale(1.08);
+  box-shadow:
+    0 8px 20px rgba(0,0,0,0.35),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+/* ── Eat animation ── */
+.table-item {
+  position: relative; /* anchor for the floating reaction */
+}
+
+/* 1. chomp: quick scale-bounce */
+.table-item.eating .table-item-disc {
+  animation: chomp 0.32s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes chomp {
+  0%   { transform: rotate(var(--tilt,0deg)) scale(1); }
+  20%  { transform: rotate(var(--tilt,0deg)) scale(1.25) translateY(-6px); }
+  45%  { transform: rotate(var(--tilt,0deg)) scale(0.75) translateY(4px); }
+  70%  { transform: rotate(var(--tilt,0deg)) scale(1.1); }
+  100% { transform: rotate(var(--tilt,0deg)) scale(1); }
+}
+
+/* 2. shrink + fade the whole tile away */
+.table-item.eaten {
+  animation: eatOut 0.35s ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes eatOut {
+  0%   { transform: perspective(900px) rotateX(-4deg) scale(1);   opacity: 1; }
+  100% { transform: perspective(900px) rotateX(-4deg) scale(0);   opacity: 0; }
+}
+
+/* 3. floating reaction emoji */
+.eat-reaction {
+  position: absolute;
+  top: -0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.5rem;
+  pointer-events: none;
+  animation: floatUp 0.65s ease-out forwards;
+  z-index: 10;
+}
+
+@keyframes floatUp {
+  0%   { transform: translateX(-50%) translateY(0)    scale(0.6); opacity: 1; }
+  60%  { transform: translateX(-50%) translateY(-36px) scale(1.1); opacity: 1; }
+  100% { transform: translateX(-50%) translateY(-56px) scale(0.9); opacity: 0; }
+}
+
+.table-item-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  letter-spacing: 0.02em;
+  max-width: 80px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.table-full-msg {
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+  color: #c0392b;
+  font-weight: 600;
+  min-height: 1.2em;
+}
+
+#clear-table {
+  background: var(--color-text);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 0.65rem 1.8rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+#clear-table:hover        { background: #4a2c14; transform: translateY(-1px); }
+#clear-table:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+/* ═══════════════════════════════════════════════════
+   CONTACT FORM
+═══════════════════════════════════════════════════ */
+#contact {
+  padding: 5rem 2rem;
+  background: var(--color-bg);
+}
+
+.contact-inner {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+#contact h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: var(--color-text);
+  text-align: center;
+}
+
+.contact-sub {
+  text-align: center;
+  color: #666;
+  margin-bottom: 2.5rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid #d8cfc7;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--color-text);
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(200, 134, 74, 0.2);
+}
+
+.form-group input.invalid,
+.form-group textarea.invalid {
+  border-color: #c0392b;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.15);
+}
+
+.field-error {
+  font-size: 0.8rem;
+  color: #c0392b;
+  min-height: 1em;
+}
+
+.btn-submit {
+  align-self: flex-start;
+  padding: 0.85rem 2.5rem;
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-submit:hover        { background: #a86a30; transform: translateY(-2px); }
+.btn-submit:focus-visible { outline: 3px solid var(--color-text); outline-offset: 3px; }
+
+#form-success {
+  margin-top: 0.5rem;
+  font-weight: 600;
+  color: #2e7d32;
+}
+
+/* ═══════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════ */
+footer {
+  background: var(--color-nav-bg);
+  color: #fff;
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.footer-brand {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  letter-spacing: 0.03em;
+}
+
+.footer-copy {
+  font-size: 0.9rem;
+  opacity: 0.75;
+  margin: 0 0 0.5rem;
+}
+
+.footer-contact a {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.footer-contact a:hover { text-decoration: underline; }
+
+.footer-contact a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ═══════════════════════════════════════════════════
+   WALLET WIDGET
+═══════════════════════════════════════════════════ */
+#wallet {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: var(--color-nav-bg);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  z-index: 200;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.wallet-label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+#wallet-balance {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-accent);
+}
+
+#wallet-topup-btn {
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+#wallet-topup-btn:hover        { background: #a86a30; }
+#wallet-topup-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+#wallet-topup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+#topup-amount {
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  width: 100%;
+}
+
+#topup-confirm {
+  background: #fff;
+  color: var(--color-nav-bg);
+  border: none;
+  border-radius: 50px;
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+#topup-confirm:hover        { background: #f0e6d6; }
+#topup-confirm:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+#topup-error {
+  color: #ff6b6b;
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE  — single consolidated media query
+═══════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  /* Nav */
+  .hamburger { display: flex; }
+
+  .nav-links {
+    display: none;
+  }
+
+  nav.open .nav-links {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    width: 100%;
+    background: var(--color-nav-bg);
+    padding: 1rem 2rem 2rem;
+    gap: 1rem;
+  }
+
+  /* Menu — 1 column */
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Table surface — tighter on mobile */
+  .table-surface {
+    padding: 1.25rem 1rem 1rem;
+    transform: perspective(600px) rotateX(3deg);
+  }
+
+  .table-item-disc { width: 62px; height: 62px; font-size: 1.8rem; }
+  .table-item-name { font-size: 0.65rem; max-width: 62px; }
+
+  /* Contact form — single column */
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-submit { align-self: stretch; text-align: center; }
+
+  /* Wallet — full width at bottom */
+  #wallet {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    min-width: unset;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+
+  .wallet-label { flex: 0 0 auto; }
+  #wallet-balance { flex: 1 1 auto; }
+  #wallet-topup-btn { flex: 0 0 auto; }
+  #wallet-topup-form { flex: 0 0 100%; }
+}

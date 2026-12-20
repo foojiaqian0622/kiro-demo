@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiro Beans</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav id="main-nav">
+    <a class="brand" href="#hero">Kiro Beans</a>
+    <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- ── Hero ── -->
+    <section id="hero">
+      <div class="hero-content">
+        <h1>Brewed with passion,<br>served with love.</h1>
+        <p class="hero-sub">Specialty coffee roasted fresh daily in the heart of the city.</p>
+        <a href="#menu" class="btn-order">Order Now</a>
+      </div>
+    </section>
+
+    <!-- ── Menu ── -->
+    <section id="menu">
+      <h2>Menu</h2>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <div class="card-icon" aria-hidden="true">☕</div>
+          <h3 class="card-name">Espresso</h3>
+          <p class="card-desc">Bold single-origin shot with a rich crema.</p>
+          <span class="card-price">$3.50</span>
+        </article>
+        <article class="menu-card">
+          <div class="card-icon" aria-hidden="true">🥛</div>
+          <h3 class="card-name">Cappuccino</h3>
+          <p class="card-desc">Velvety steamed milk layered over a double shot.</p>
+          <span class="card-price">$5.00</span>
+        </article>
+        <article class="menu-card">
+          <div class="card-icon" aria-hidden="true">🧊</div>
+          <h3 class="card-name">Cold Brew</h3>
+          <p class="card-desc">Smooth 18-hour cold-steeped concentrate over ice.</p>
+          <span class="card-price">$5.50</span>
+        </article>
+        <article class="menu-card">
+          <div class="card-icon" aria-hidden="true">🥐</div>
+          <h3 class="card-name">Croissant</h3>
+          <p class="card-desc">Buttery, flaky layers baked fresh every morning.</p>
+          <span class="card-price">$4.00</span>
+        </article>
+        <article class="menu-card">
+          <div class="card-icon" aria-hidden="true">🍵</div>
+          <h3 class="card-name">Tea</h3>
+          <p class="card-desc">Loose-leaf blend steeped to perfection, served hot or iced.</p>
+          <span class="card-price">$3.00</span>
+        </article>
+        <article class="menu-card">
+          <div class="card-icon" aria-hidden="true">🍛</div>
+          <h3 class="card-name">Nasi Lemak</h3>
+          <p class="card-desc">Fragrant coconut rice with sambal, anchovies, and egg.</p>
+          <span class="card-price">$7.50</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── Table scene ── -->
+    <section id="table-scene" hidden aria-label="Your order on the table">
+      <h2>Your Table</h2>
+      <p class="table-caption">Up to 6 items on the table at once.</p>
+      <div class="table-surface">
+        <div id="table-tray"></div>
+      </div>
+      <button id="clear-table">Clear table</button>
+    </section>
+
+    <!-- ── Contact form ── -->
+    <section id="contact">
+      <div class="contact-inner">
+        <h2>Get in Touch</h2>
+        <p class="contact-sub">Questions, feedback, or just want to say hi? Drop us a note.</p>
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contact-name">Name</label>
+              <input type="text" id="contact-name" name="name" placeholder="Your name" autocomplete="name" required>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Email</label>
+              <input type="email" id="contact-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="5" placeholder="Tell us something…" required></textarea>
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="btn-submit">Send Message</button>
+          <p id="form-success" hidden aria-live="polite">✅ Thanks! We'll be in touch soon.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <p class="footer-brand">Kiro Beans</p>
+    <p class="footer-copy">&copy; 2026 Kiro Beans. All rights reserved.</p>
+    <p class="footer-contact"><a href="mailto:hello@kirobeans.com">hello@kirobeans.com</a></p>
+  </footer>
+
+  <div id="wallet" aria-label="Wallet">
+    <span class="wallet-label">💳 Wallet</span>
+    <span id="wallet-balance">$10.00</span>
+    <button id="wallet-topup-btn">Top Up</button>
+    <div id="wallet-topup-form" hidden>
+      <input id="topup-amount" type="number" min="0.01" step="0.01" placeholder="Amount (USD)" aria-label="Top-up amount">
+      <button id="topup-confirm">Add funds</button>
+      <p id="topup-error" aria-live="polite" hidden></p>
+    </div>
+  </div>
+
+  <script src="scripts.js" defer></script>
+</body>
+</html>
